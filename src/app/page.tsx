@@ -1,65 +1,118 @@
-import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@clerk/nextjs/server";
+import {
+  ArrowRight,
+  BarChart3,
+  CreditCard,
+  FileUp,
+  LayoutDashboard,
+  Receipt,
+  Zap,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-export default function Home() {
+export default async function LandingPage() {
+  const { userId } = await auth();
+  if (userId) redirect("/dashboard");
+
+  const features = [
+    {
+      icon: LayoutDashboard,
+      title: "CEO-style dashboard",
+      body: "Income, expenses, net cash flow, debt, and a financial health score at a glance.",
+    },
+    {
+      icon: Receipt,
+      title: "Six business buckets",
+      body: "Track FlowNet Automation, Savvy Coastal Travel, AI With Net, Net Threads Co., Digital Products, and Personal — separately.",
+    },
+    {
+      icon: CreditCard,
+      title: "Debt & subscriptions",
+      body: "See what to cancel, what's due next, and which debt to attack first.",
+    },
+    {
+      icon: FileUp,
+      title: "Receipts & CSV import",
+      body: "Attach receipts to expenses and import bank transactions in bulk.",
+    },
+    {
+      icon: BarChart3,
+      title: "Monthly reports",
+      body: "Profit by business, tax-deductible totals, and personal vs business spending.",
+    },
+    {
+      icon: Zap,
+      title: "Decision helper",
+      body: "“Can I afford this?” answered with your real numbers, not vibes.",
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen w-full bg-sidebar text-sidebar-foreground">
+      <div className="mx-auto flex max-w-6xl flex-col px-6 py-8">
+        <header className="flex items-center justify-between">
+          <div className="flex items-center gap-2 font-semibold text-white">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+              <Zap className="size-4" />
+            </span>
+            FlowNet Finance
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              asChild
+              variant="ghost"
+              className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-white"
+            >
+              <Link href="/sign-in">Sign in</Link>
+            </Button>
+            <Button
+              asChild
+              className="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90"
+            >
+              <Link href="/sign-up">Get started</Link>
+            </Button>
+          </div>
+        </header>
+
+        <section className="flex flex-col items-center py-24 text-center">
+          <span className="mb-4 rounded-full border border-sidebar-border px-3 py-1 text-xs text-sidebar-foreground/80">
+            Built for founders running more than one business
+          </span>
+          <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-6xl">
+            Your cash flow{" "}
+            <span className="text-sidebar-primary">command center</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-2xl text-lg text-sidebar-foreground/80">
+            FlowNet Finance System tracks income, expenses, subscriptions, debt,
+            and receipts across every business you run — and tells you what to
+            focus on this week.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Button
+            asChild
+            size="lg"
+            className="mt-8 bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <Link href="/sign-up">
+              Open your dashboard <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+        </section>
+
+        <section className="grid gap-4 pb-24 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => (
+            <div
+              key={f.title}
+              className="rounded-xl border border-sidebar-border bg-sidebar-accent/40 p-6"
+            >
+              <f.icon className="size-5 text-sidebar-primary" />
+              <h3 className="mt-3 font-semibold text-white">{f.title}</h3>
+              <p className="mt-1 text-sm text-sidebar-foreground/70">{f.body}</p>
+            </div>
+          ))}
+        </section>
+      </div>
+    </main>
   );
 }
